@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeeshan Haider - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Global Reset & Core Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #a855f7;
+            --primary-dark: #7e22ce;
+            --accent: #38bdf8;
+            --gray-border: #334155;
+            --whatsapp-color: #25d366;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Abstract Decorative Shapes */
+        .top-accent {
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(45deg, rgba(168, 85, 247, 0.1), rgba(56, 189, 248, 0.1));
+            filter: blur(40px);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .shape-circle {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: -100px;
+        }
+
+        .shape-square {
+            width: 400px;
+            height: 400px;
+            bottom: 20%;
+            right: -150px;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 6px;
+            left: 0;
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gray-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 0;
+            box-sizing: border-box;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Hamburger toggle button (hidden on desktop) */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 26px;
+            height: 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1002;
+            padding: 0;
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .nav-toggle span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-toggle.open span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .nav-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.open span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem 2rem;
+            position: relative;
+        }
+
+        .profile-container {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--bg-card);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--text-main);
+        }
+
+        .name-gradient {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .hero h3 {
+            font-size: 1.75rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-text {
+            color: var(--accent);
+        }
+
+        .hero p {
+            max-width: 600px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--bg-dark);
+        }
+
+        .btn-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-outline-purple {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline-purple:hover {
+            background-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-outline-gray {
+            border: 2px solid var(--gray-border);
+            color: var(--text-muted);
+        }
+
+        .btn-outline-gray:hover {
+            border-color: var(--text-main);
+            color: var(--text-main);
+        }
+
+        /* Shared Section Title Settings */
+        .section-title-container,
+        .skills-header,
+        .header-container {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title,
+        .skills-main-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .title-underline,
+        .skills-title-underline {
+            height: 4px;
+            width: 60px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .about-image-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid var(--gray-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-text-container {
+            flex: 1.2;
+        }
+
+        .about-headline {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .about-description {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        /* Custom Progress Fill */
+        .progress-container {
+            margin-top: 2rem;
+        }
+
+        .progress-label {
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .progress-bar-wrapper {
+            width: 100%;
+            height: 8px;
+            background-color: var(--gray-border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 90%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 4px;
+        }
+
+        /* Features Matrix */
+        .about-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--gray-border);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            display: inline-block;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Skills Slider Layout */
+        .skills-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .skills-subtitle {
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        .skills-slider-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .skills-slides-wrapper {
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-card);
+            border: 1px solid var(--gray-border);
+            border-radius: 16px;
+            min-height: 220px;
+            position: relative;
+        }
+
+        .skill-slide {
+            padding: 3rem;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        .skill-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-headline {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .slide-subtext {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .tags-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            background-color: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #d8b4fe;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .slider-arrow {
+            background-color: var(--bg-card);
+            border: 1px solid var(--gray-border);
+            color: var(--text-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .slider-arrow:hover {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .prev-btn {
+            left: -60px;
+        }
+
+        .next-btn {
+            right: -60px;
+        }
+
+        .slider-dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--gray-border);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .slider-dot.active-dot {
+            background-color: var(--primary);
+        }
+
+        /* Detailed Matrix Metrics */
+        .skills-matrix-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .matrix-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--gray-border);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+        }
+
+        .matrix-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.75rem;
+            border-left: 3px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-info-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-badge {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .html-badge {
+            background-color: #ea580c;
+            color: #fff;
+        }
+
+        .css-badge {
+            background-color: #0284c7;
+            color: #fff;
+        }
+
+        .tw-badge {
+            background-color: #06b6d4;
+            color: #fff;
+        }
+
+        .js-badge {
+            background-color: #ca8a04;
+            color: #fff;
+        }
+
+        .py-badge {
+            background-color: #4f46e5;
+            color: #fff;
+        }
+
+        .pd-badge {
+            background-color: #db2777;
+            color: #fff;
+        }
+
+        .sb-badge {
+            background-color: #0d9488;
+            color: #fff;
+        }
+
+        .ml-badge {
+            background-color: #9333ea;
+            color: #fff;
+        }
+
+        .ps-badge {
+            background-color: #2563eb;
+            color: #fff;
+        }
+
+        .ai-badge {
+            background-color: #c2410c;
+            color: #fff;
+        }
+
+        .md-badge {
+            background-color: #16a34a;
+            color: #fff;
+        }
+
+        .ui-badge {
+            background-color: #e11d48;
+            color: #fff;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .skill-pct {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .matrix-progress-bg {
+            width: 100%;
+            height: 6px;
+            background-color: rgba(51, 65, 85, 0.5);
+            border-radius: 3px;
+        }
+
+        .matrix-progress-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 3px;
+        }
+
+        /* Portfolio Grid Gallery */
+        .portfolio-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: -2.5rem auto 3rem auto;
+            line-height: 1.6;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--gray-border);
+            color: var(--text-muted);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--text-main);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--gray-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+        }
+
+        .project-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--gray-border);
+            background-color: #1e293b;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .card-info-text {
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .project-btn {
+            display: block;
+            text-align: center;
+            padding: 12px 20px;
+            background-color: #6216c5;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-top: auto;
+            transition: all 0.3s ease;
+        }
+
+        .project-btn:hover {
+            background-color: #a855f7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 4rem;
+            margin-top: 2rem;
+            align-items: start;
+        }
+
+        .contact-info-side h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .contact-info-side p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item-box {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .contact-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            font-size: 1.2rem;
+        }
+
+        .contact-item-meta span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-item-meta h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        /* Contact Form Fields */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .form-row-two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--gray-border);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.15);
+        }
+
+        .form-submit-container {
+            margin-top: 1rem;
+        }
+
+        /* Ambient Pulsing WhatsApp Widget */
+        .whatsapp-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+        }
+
+        .whatsapp-btn {
+            width: 60px;
+            height: 60px;
+            background-color: var(--whatsapp-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .pulse-dot {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--whatsapp-color);
+            opacity: 0.4;
+            z-index: -1;
+            animation: pulseRing 2s infinite ease-out;
+        }
+
+        .whatsapp-tooltip {
+            background-color: #1e293b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--gray-border);
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .whatsapp-widget:hover .whatsapp-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Layout Overrides */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .name-gradient {
+                font-size: 3rem;
+            }
+
+            .slider-arrow {
+                display: none;
+            }
+
+            .skills-slider-container {
+                max-width: 100%;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .form-row-two {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .navbar {
+                justify-content: flex-start;
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(15, 23, 42, 0.97);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--gray-border);
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                padding: 0;
+                transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+            }
+
+            .nav-links.open {
+                max-height: 400px;
+                opacity: 1;
+                padding: 1rem 0 1.5rem 0;
+            }
+
+            .nav-links a {
+                margin: 0.6rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .name-gradient {
+                font-size: 2.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero h3 {
+                font-size: 1.3rem;
+            }
+
+            .hero {
+                padding: 6rem 1.25rem 3rem 1.25rem;
+            }
+
+            .btn-group {
+                width: 100%;
+            }
+
+            .btn {
+                padding: 0.75rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-accent"></div>
+
+    <nav class="navbar">
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main id="home" class="hero">
+        <div class="shape shape-circle"></div>
+        <div class="shape shape-square"></div>
+
+        <div class="profile-container">
+            <img src="dp.jpg" alt="Zeeshan Haider Profile" class="profile-img">
+        </div>
+
+        <h1>Hi, I'm</h1>
+        <div class="name-gradient">Zeeshan Haider</div>
+        <h3>I'm a <span class="highlight-text">Frontend Web Developer</span></h3>
+        <p>
+            Passionate about creating innovative web solutions, designing custom brand visuals, and parsing complex
+            datasets to transform typical user experiences.
+        </p>
+
+        <div class="btn-group">
+            <a href="#projects" class="btn btn-gradient">View My Work</a>
+            <a href="#skills" class="btn btn-outline-purple">My Skills</a>
+            <a href="resume (2).pdf" class="btn btn-outline-gray">Download CV</a>
+        </div>
+    </main>
+
+    <section id="about" class="about-section">
+        <div class="section-title-container">
+            <h2 class="section-title">About Me</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="about-content">
+            <div class="about-image-container">
+                <img src="https://plus.unsplash.com/premium_photo-1661877737564-3dfd7282efcb?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                    alt="AI and Development Illustration" class="about-image">
+            </div>
+
+            <div class="about-text-container">
+                <h3 class="about-headline">Passionate Developer & Data Analyst</h3>
+                <p class="about-description">
+                    I am a focused frontend developer and data enthusiast dedicated to engineering beautiful responsive
+                    applications. My skill sets combine creative vector design layouts with statistical modeling
+                    structures to solve business problems analytically from the ground up. <br>
+                    Recently I am diving into data analysis like data visulization and data cleaning.Also working on
+                    machine learning concpets.
+                </p>
+                <div class="progress-container">
+                    <div class="progress-bar-wrapper">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <span class="progress-label">Problem Solving</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-features-grid">
+            <div class="feature-card">
+                <span class="feature-icon"><i class="fas fa-code"></i></span>
+                <h4 class="feature-title">Frontend Web Development</h4>
+                <p class="feature-desc">Building modern, responsive UI layouts with clean HTML, CSS, and JS.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon"><i class="fas fa-brain"></i></span>
+                <h4 class="feature-title">Data Analysis</h4>
+                <p class="feature-desc">Cleaning data and building predictive models using Pandas & Seaborn.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon"><i class="fas fa-paint-brush"></i></span>
+                <h4 class="feature-title">Graphic Design</h4>
+                <p class="feature-desc">Creating vector graphics, branding layouts, and UI prototypes.</p>
+            </div>
+
+            <div class="feature-card">
+                <span class="feature-icon"><i class="fas fa-bolt"></i></span>
+                <h4 class="feature-title">Performance</h4>
+                <p class="feature-desc">Optimizing code scripts and core web files for maximum speed.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="skills-header">
+            <h2 class="skills-main-title">Skills & Expertise</h2>
+            <div class="skills-title-underline"></div>
+            <p class="skills-subtitle">A comprehensive overview of my technical skills and expertise across various
+                domains</p>
+        </div>
+
+        <div class="skills-slider-container">
+            <button class="slider-arrow prev-btn" id="prevSlideBtn">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+
+            <div class="skills-slides-wrapper">
+                <div class="skill-slide active">
+                    <h3 class="slide-headline">Frontend Mastery</h3>
+                    <p class="slide-subtext">Building responsive, interactive user interfaces with modern techniques</p>
+                    <div class="tags-container">
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3 </span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">JavaScript </span>
+                    </div>
+                </div>
+
+                <div class="skill-slide">
+                    <h3 class="slide-headline">Data Analysis</h3>
+                    <p class="slide-subtext">Transforming raw datasets into actionable statistical insights and models
+                    </p>
+                    <div class="tags-container">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Seaborn</span>
+                        <span class="skill-tag">Scikit-Learn</span>
+                    </div>
+                </div>
+
+                <div class="skill-slide">
+                    <h3 class="slide-headline">Graphic Designing</h3>
+                    <p class="slide-subtext">Crafting stunning visual assets, brand vectors, and high-fidelity UI
+                        prototypes</p>
+                    <div class="tags-container">
+                        <span class="skill-tag">Photoshop</span>
+                        <span class="skill-tag">Illustrator</span>
+                        <span class="skill-tag">Media Posters</span>
+                        <span class="skill-tag">UI/UX Wireframing</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-arrow next-btn" id="nextSlideBtn">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="slider-dots-container" id="slider-dots-container">
+            <span class="slider-dot active-dot" data-slide="0"></span>
+            <span class="slider-dot" data-slide="1"></span>
+            <span class="slider-dot" data-slide="2"></span>
+        </div>
+
+        <div class="skills-matrix-container">
+            <div class="matrix-card">
+                <h3 class="matrix-title">Frontend Development</h3>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge html-badge">HTML</span>
+                                <span class="skill-name">HTML5 / Semantic Web</span>
+                            </div>
+                            <span class="skill-pct">95%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge css-badge">CSS</span>
+                                <span class="skill-name">CSS3 </span>
+                            </div>
+                            <span class="skill-pct">90%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge tw-badge">TW</span>
+                                <span class="skill-name">Tailwind CSS</span>
+                            </div>
+                            <span class="skill-pct">92%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge js-badge">JS</span>
+                                <span class="skill-name">JavaScript</span>
+                            </div>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix-card">
+                <h3 class="matrix-title">Data Analysis</h3>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge py-badge">PY</span>
+                                <span class="skill-name">Python Programming</span>
+                            </div>
+                            <span class="skill-pct">88%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 88%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge pd-badge">PD</span>
+                                <span class="skill-name">Pandas (Data Cleaning)</span>
+                            </div>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge sb-badge">SB</span>
+                                <span class="skill-name">Seaborn / EDA Visuals</span>
+                            </div>
+                            <span class="skill-pct">84%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 84%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge ml-badge">ML</span>
+                                <span class="skill-name">Scikit-Learn Modeling</span>
+                            </div>
+                            <span class="skill-pct">78%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="matrix-card">
+                <h3 class="matrix-title">Graphic Design & Media</h3>
+                <div class="skills-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge ps-badge">PS</span>
+                                <span class="skill-name">Adobe Photoshop</span>
+                            </div>
+                            <span class="skill-pct">90%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge ai-badge">AI</span>
+                                <span class="skill-name">Adobe Illustrator</span>
+                            </div>
+                            <span class="skill-pct">85%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge md-badge">MD</span>
+                                <span class="skill-name">Media Branding & Posters</span>
+                            </div>
+                            <span class="skill-pct">92%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-info-left">
+                                <span class="skill-badge ui-badge">UI</span>
+                                <span class="skill-name">UI/UX Wireframing</span>
+                            </div>
+                            <span class="skill-pct">83%</span>
+                        </div>
+                        <div class="matrix-progress-bg">
+                            <div class="matrix-progress-fill" style="width: 83%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="portfolio-section">
+        <div class="header-container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <p class="section-subtitle">
+            A showcase of my recent work, demonstrating expertise in modern web development and analytical design
+            solutions.
+        </p>
+
+        <div class="filter-container" id="filter-button-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="most-loved">Most Loved</button>
+            <button class="filter-btn" data-filter="samples">Data Analysis</button>
+            <button class="filter-btn" data-filter="llms">Ml Models</button>
+            <button class="filter-btn" data-filter="graphics">Graphics</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+            <div class="project-card" data-category="most-loved">
+                <img src="project 2.PNG" alt="pic" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Online Shopping Store</h3>
+                        <p class="card-text">This project is a clean, modern, responsive Single-Page Application (SPA)
+                            e-commerce storefront template tailored for fashion and clothing retail.</p>
+                    </div>
+                    <a href="https://online-shoe-store-self-theta.vercel.app/" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="most-loved">
+                <img src="Capture.PNG" alt="E-Commerce Platform Dashboard" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">E-Commerce Platform</h3>
+                        <p class="card-text">A blazing fast storefront built using structural semantic styling
+                            standards.</p>
+                    </div>
+                    <a href="https://project-1-five-blond.vercel.app/" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="graphics">
+                <img src="NIKE.png" alt="3D Web Portfolio Graphics" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Shoes Branding</h3>
+                        <p class="card-text">Shoe branding for Nike, a trusted brand all across the world.</p>
+                    </div>
+                    <a href="NIKE.png" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="most-loved">
+                <img src="CAFE.PNG" alt="aura cafe" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">AURA CAFE</h3>
+                        <p class="card-text">Open Your Family Home to the Beautiful High and Herbs
+                            Experience the finest culinary art craft with fresh ingredients and premium touch.</p>
+                    </div>
+                    <a href="https://aura-cafe-projects.vercel.app/#" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="llms">
+                <img src="LLM.jpg" alt="LLm" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Sales Prediction Model</h3>
+                        <p class="card-text">Trained a Sales Prediction Model! Working with a retail sales dataset from
+                            Kaggle, I built a machine learning pipeline using Python, Pandas, and Scikit-Learn to clean
+                            missing entries.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Sales-prediction-Model.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="graphics">
+                <img src="wood.png" alt="Furniture Shop Graphic Design" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Furniture Shop Ad</h3>
+                        <p class="card-text">A furniture shop ad featuring pristine vectors and clean layout aesthetics
+                            designed using Adobe Photoshop.</p>
+                    </div>
+                    <a href="wood.png" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="most-loved">
+                <img src="aura.PNG" alt="aura wear" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Aura Wear Store</h3>
+                        <p class="card-text">A Online Shoes Store designed a frontend based project for mens and womens
+                            shoes collections.</p>
+                    </div>
+                    <a href="https://project-3-fawn-theta.vercel.app/" class="project-btn">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="most-loved">
+                <img src="wood.jpg" alt="woodcraft Platform Dashboard" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Woodcraft shop</h3>
+                        <p class="card-text">A blazing fast storefront built using structural semantic styling
+                            standards.</p>
+                    </div>
+                    <a href="https://project-4-woodweb.vercel.app/" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="graphics">
+                <img src="B U R G E R.png" alt="Furniture Shop Graphic Design" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Burger AD</h3>
+                        <p class="card-text">Designed a burger ad using adobe illustrator looks amazing</p>
+                    </div>
+                    <a href="B U R G E R.png" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="most-loved">
+                <img src="shoe store.PNG" alt="zee store" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Shoe Store</h3>
+                        <p class="card-text">A Online Shoes Store designed a frontend based project for mens and womens
+                            shoes collections</p>
+                    </div>
+                    <a href="https://zee-store-ten.vercel.app/" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="llms">
+                <img src="score.png" alt="prediction model" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">SCORE Prediction Model</h3>
+                        <p class="card-text">Goes beyond simple run rates by heavily weighting critical cricket dynamics
+                            like partnership strength, wickets in hand, and historical powerplay acceleration./p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Runs_prediction-model.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+
+
+            <div class="project-card" data-category="graphics">
+                <img src="GROW.png" alt="ad" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Bussiness AD</h3>
+                        <p class="card-text">A brief text explanation that elaborates on the headline, addresses a pain
+                            point, or builds desire. It must be highly legible and short.</p>
+                    </div>
+                    <a href="GROW.png" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="samples">
+                <img src="HEATMAP.PNG" alt="Analytics Dashboard Charts" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Analytics Dashboard</h3>
+                        <p class="card-text">A clean real-time metrics data logging utility tracking detailed complex
+                            parameters.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Exploratory-Data-Analysis.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="llms">
+                <img src="heart.jpg" alt="heart prediction" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Heart Disease Prediction Model</h3>
+                        <p class="card-text">This Python script implements a machine learning pipeline that trains a
+                            predictive model to evaluate a patient's risk of heart disease based on clinical metrics and
+                            symptoms..</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/disease-prediction-model.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="graphics">
+                <img src="HOUSE FOR SALE.png" alt="house sale" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Real State ad</h3>
+                        <p class="card-text">Just minutes away from top-rated schools, local parks, and shopping
+                            centers..</p>
+                    </div>
+                    <a href="HOUSE FOR SALE.png" class="project-btn">View Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="samples">
+                <img src="worldcup.PNG" alt="wc comparison Charts" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">World Cup Analytics Dashboard</h3>
+                        <p class="card-text">A clean python scipt to compare world cups data performed visulization and
+                            data cleaning and made comparisonns between differnet teams.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/World_cup-dataset.git" class="project-btn">View
+                        Project</a>
+                </div>
+
+            </div>
+   <div class="project-card" data-category="most-loved">
+                <img src="med.png" alt="medclinic" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Medinclinic</h3>
+                        <p class="card-text">Fully responsive medical clinic website featuring single-page smooth scrolling navigation and an interactive mobile drawer menu</p>
+                    </div>
+                    <a href="https://medinclinic-web.vercel.app/" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="graphics">
+                <img src="ZEE.png" alt="ui" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">UI Of Website</h3>
+                        <p class="card-text"> Desinged ui for the website using graphics desiging rules ,figma .</p>
+                    </div>
+                    <a href="ZEE.png" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+              <div class="project-card" data-category="samples">
+                <img src="data.PNG" alt="fifa eda" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title"> Fifa Analytics Dashboard</h3>
+                        <p class="card-text">A clean python scipt to compare world cups data performed visulization and
+                            data cleaning and made comparisonns between differnet teams.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Fifa-dataset-eda.git" class="project-btn">View
+                        Project</a>
+                </div>
+
+            </div>
+             <div class="project-card" data-category="llms">
+                <img src="p1.jpg" alt="fifa model" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Match-Outcome-Model</h3>
+                        <p class="card-text"> It extracts performance percentages specifically for when host countries play matches in front of their home crowds.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/match_outcome_model.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+            <div class="project-card" data-category="graphics">
+                <img src="HOODIE.jpg" alt="hoddie" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">HOODIE AD </h3>
+                        <p class="card-text">HOODIE AD  designed using graphic designing concpets .Software used adobe illustrator. </p>
+                    </div>
+                    <a href="HOODIE.jpg" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+             <div class="project-card" data-category="samples">
+                <img src="mobile.PNG" alt="mobile eda" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title"> Mobile  Apps Analytics Dashboard</h3>
+                        <p class="card-text">A clean python scipt to compare world cups data performed visulization and
+                            data cleaning and made comparisonns between differnet teams.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Mobile-apps-eda.git" class="project-btn">View
+                        Project</a>
+                </div>
+
+            </div>
+             <div class="project-card" data-category="llms">
+                <img src="mobile rating.jpg" alt="mobile model" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Mobile App Rating Model</h3>
+                        <p class="card-text"> It predicts the rating of the mobile apps on the playstore on the basis of users review</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Mobile-rating-model.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+             <div class="project-card" data-category="graphics">
+                <img src="SOFA.png" alt="sofa shop" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">SOFA SHOP</h3>
+                        <p class="card-text">Sofa Shop AD designed using graphic designing concpets .Software used adobe illustrator. </p>
+                    </div>
+                    <a href="SOFA.png" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+             <div class="project-card" data-category="samples">
+                <img src="ADVANCED LENGTH.PNG" alt="ADVANCED LENGTH" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title"> Text Length Analytics Dashboard</h3>
+                        <p class="card-text">This forces your system (Jupyter Notebook, VS Code, or Anaconda) to push the hidden memory canvas directly onto your screen as a visible image.</p>
+                    </div>
+                    <a href="" class="project-btn">View
+                        Project</a>
+                </div>
+
+            </div>
+             <div class="project-card" data-category="llms">
+                <img src="binary_sentiment_classifier_dp.png" alt="binary sentiment model" class="project-card-image">
+                <div class="card-content">
+                    <div class="card-info-text">
+                        <h3 class="card-title">Text Analysis Model</h3>
+                        <p class="card-text"> (Binary Classification) is great if you want high accuracy and a highly practical retail application.</p>
+                    </div>
+                    <a href="https://github.com/Zeeshanhaider-30/Text-Length-analysis-model.git" class="project-btn">View
+                        Project</a>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-title-container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="title-underline"></div>
+        </div>
+        <p class="section-subtitle">Ready to start your next project? Let's discuss how we can work together.</p>
+
+        <div class="contact-layout">
+            <div class="contact-info-side">
+                <h3>Let's Talk</h3>
+                <p>I'm always interested in new opportunities and exciting projects.</p>
+
+                <div class="contact-details-list">
+                    <div class="contact-item-box">
+                        <div class="contact-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-item-meta">
+                            <span>Email</span>
+                            <h5>zeesh5046@gmail.com</h5>
+                        </div>
+                    </div>
+
+                    <div class="contact-item-box">
+                        <div class="contact-icon-wrapper">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="contact-item-meta">
+                            <span>Phone</span>
+                            <h5>+923176500729</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="POST"
+                onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div class="form-row-two">
+                    <div class="input-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" placeholder="Your name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" placeholder="What's this about?" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                </div>
+
+                <div class="form-submit-container">
+                    <button type="submit" class="btn btn-gradient">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <div class="whatsapp-widget">
+        <div class="whatsapp-tooltip">Chat on WhatsApp</div>
+        <a href="https://wa.me/923176500729" id="whatsappLink" target="_blank" rel="noopener noreferrer"
+            class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+            <div class="pulse-dot"></div>
+        </a>
+    </div>
+
+    <script>
+        // 0. Mobile Nav Toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinksMenu = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            const isOpen = navLinksMenu.classList.toggle('open');
+            navToggle.classList.toggle('open', isOpen);
+            navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        navLinksMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinksMenu.classList.remove('open');
+                navToggle.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // 1. Skill Slider Functionality
+        let currentSlideIdx = 0;
+        const slides = document.querySelectorAll('.skill-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function updateSliderDisplay(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active-dot');
+            });
+            slides[index].classList.add('active');
+            dots[index].classList.add('active-dot');
+        }
+
+        document.getElementById('prevSlideBtn').addEventListener('click', () => {
+            currentSlideIdx = (currentSlideIdx === 0) ? slides.length - 1 : currentSlideIdx - 1;
+            updateSliderDisplay(currentSlideIdx);
+        });
+
+        document.getElementById('nextSlideBtn').addEventListener('click', () => {
+            currentSlideIdx = (currentSlideIdx === slides.length - 1) ? 0 : currentSlideIdx + 1;
+            updateSliderDisplay(currentSlideIdx);
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                currentSlideIdx = parseInt(e.target.getAttribute('data-slide'));
+                updateSliderDisplay(currentSlideIdx);
+            });
+        });
+
+        // 2. Project List Filter Implementation
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+
+                const targetCategory = e.target.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (targetCategory === 'all' || cardCategory === targetCategory) {
+                        card.style.display = 'flex';
+                        card.style.animation = 'fadeIn 0.4s ease forwards';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. Simple Dynamic Intersection Tracker for Navigation Highlights
+        const sections = document.querySelectorAll('main, section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let activeId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.pageYOffset >= sectionTop) {
+                    activeId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${activeId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
